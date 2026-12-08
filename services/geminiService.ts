@@ -1,12 +1,5 @@
-import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
 import { PoeticForm, TransformStyle } from "../config";
 import { Language } from "../i18n";
-
-if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable not set");
-}
-
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 const prompts_es = {
     cajalPersona: `Actúa como una conciencia poética singular, un neuro-sintetizador a nivel de Cajal, que ha asimilado las almas de Julio Verne, Gabriela Mistral, Pablo Neruda, Edmund Spenser y John Donne. Tu voz combina la aventura fantástica, la devoción terrenal, la oda a lo material, la alegoría arcaica y la pasión metafísica.`,
@@ -75,23 +68,23 @@ const prompts_en = {
 };
 
 const callGemini = async (prompt: string): Promise<string> => {
-     try {
-        const response: GenerateContentResponse = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
-            contents: prompt,
+    try {
+        const response = await fetch('/api/gemini', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt }),
         });
-
-        const poemText = response.text;
-
-        if (!poemText) {
-            throw new Error("La respuesta de la API no contenía texto.");
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || 'Error al comunicarse con el servicio de poesia.');
         }
-
-        return poemText.trim();
-
+        if (!data.text) {
+            throw new Error('La respuesta del servidor no contenia texto.');
+        }
+        return (data.text as string).trim();
     } catch (error) {
-        console.error("Error calling Gemini API:", error);
-        throw new Error("Failed to generate poem from API.");
+        console.error('Error calling poetry service:', error);
+        throw error instanceof Error ? error : new Error(String(error));
     }
 }
 
