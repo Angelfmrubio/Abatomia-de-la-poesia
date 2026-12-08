@@ -23,7 +23,7 @@ export default async function handler(req: any, res: any) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const response = await ai.models.generateContent({
-          model: 'gemini-2.5-flash',
+          model: 'gemini-3.5-flash-lite',
           contents: prompt,
         });
         const text = (response.text || '').trim();
