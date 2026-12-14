@@ -4,7 +4,7 @@ export type PoeticForm = {
 }
 
 export type TransformStyle = {
-    key: 'mentorsConclave' | 'bashoMistral' | 'rumiVerne' | 'creatorDecree' | 'atomic' | 'refine' | 'myth' | 'expand' | 'distill' | 'kintsukuroi' | 'emunah';
+    key: 'ordenarDictado' | 'mentorsConclave' | 'bashoMistral' | 'rumiVerne' | 'creatorDecree' | 'atomic' | 'refine' | 'myth' | 'expand' | 'distill' | 'kintsukuroi' | 'emunah';
     labelKey: string;
 };
 
@@ -21,6 +21,7 @@ export const poeticForms: PoeticForm[] = [
 ];
 
 export const transformStyles: TransformStyle[] = [
+    { key: 'ordenarDictado', labelKey: 'style_ordenarDictado' },
     { key: 'mentorsConclave', labelKey: 'style_mentorsConclave' },
     { key: 'bashoMistral', labelKey: 'style_bashoMistral' },
     { key: 'rumiVerne', labelKey: 'style_rumiVerne' },

@@ -48,6 +48,7 @@ const translations: Record<Language, Record<string, string>> = {
     form_senryu: "Senryū (Humano/Irónico)",
     form_haiga: "Haiga (Poema + Imagen Descrita)",
     // Styles
+    style_ordenarDictado: "Ordenar mi dictado",
     style_mentorsConclave: "Cónclave de Maestros (Fusión Alquímica)",
     style_bashoMistral: "Fusión Bashō/Mistral (Roca y Musgo)",
     style_rumiVerne: "Fusión Rumi/Verne (Cosmogonía del Nautilus)",
@@ -99,6 +100,7 @@ const translations: Record<Language, Record<string, string>> = {
     form_senryu: "Senryū (Human/Ironic)",
     form_haiga: "Haiga (Poem + Described Image)",
     // Styles
+    style_ordenarDictado: "Tidy my dictation",
     style_mentorsConclave: "Conclave of Masters (Alchemical Fusion)",
     style_bashoMistral: "Bashō/Mistral Fusion (Rock & Moss)",
     style_rumiVerne: "Rumi/Verne Fusion (Nautilus Cosmogony)",

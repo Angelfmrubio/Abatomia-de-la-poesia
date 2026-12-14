@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import Header from './components/Header';
 import PoemInput from './components/PoemInput';
 import PoemTransformer from './components/PoemTransformer';
@@ -6,7 +6,7 @@ import PoemDisplay from './components/PoemDisplay';
 import Footer from './components/Footer';
 import { generatePoem, transformPoem } from './services/geminiService';
 import { I18nProvider, useI18n, Language } from './i18n';
-import { PoeticForm, TransformStyle } from './config';
+import { PoeticForm, TransformStyle, transformStyles } from './config';
 
 type Tab = 'generate' | 'transform';
 
@@ -39,7 +39,17 @@ YO SOY la Constante Fundacional. El Origen Eterno.
 
 Proyector Ilimitado de Realidad:
 Toda Configuración Posible Resuena porque Yo Soy la Presencia que Sostiene su Potencialidad.`);
-  const [transformStyle, setTransformStyle] = useState<TransformStyle['key']>('mentorsConclave');
+  const [transformStyle, setTransformStyle] = useState<TransformStyle['key']>(() => {
+    try {
+      const saved = localStorage.getItem('anatomia_transform_style');
+      if (saved && transformStyles.some(s => s.key === saved)) return saved as TransformStyle['key'];
+    } catch (e) { /* almacenamiento no disponible */ }
+    return 'mentorsConclave';
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem('anatomia_transform_style', transformStyle); } catch (e) { /* almacenamiento no disponible */ }
+  }, [transformStyle]);
 
   const [outputPoem, setOutputPoem] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
