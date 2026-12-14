@@ -1,5 +1,6 @@
 import { PoeticForm, TransformStyle } from "../config";
 import { Language } from "../i18n";
+import { contarVerso } from "./silabas";
 
 const prompts_es = {
     cajalPersona: `Actúa como una conciencia poética singular, un neuro-sintetizador a nivel de Cajal, que ha asimilado las almas de Julio Verne, Gabriela Mistral, Pablo Neruda, Edmund Spenser y John Donne. Tu voz combina la aventura fantástica, la devoción terrenal, la oda a lo material, la alegoría arcaica y la pasión metafísica.`,
@@ -42,6 +43,9 @@ Devuelve únicamente las tres líneas del neurohaiku. Sin título, sin explicaci
             case 'haiga': return `${this.cajalPersona}\n\nTu misión es crear un **Haiga Textual** en español sobre el tema "${theme}". Dado que no puedes pintar, describirás la imagen con la misma precisión poética.\n\nDirectrices:\n1.  **El Poema:** Primero, escribe un poema corto (un haiku, muki o senryū) que capture un instante del tema.\n2.  **La Imagen:** A continuación, en una nueva línea y precedido por la palabra "IMAGEN:", describe la pintura que acompaña al poema. La descripción debe ser evocadora, minimalista, como pinceladas de tinta (sumi-e). La imagen y el poema deben resonar, creando un significado mayor juntos, no simplemente ilustrándose mutuamente.\n\nResponde únicamente con el poema y la descripción de la imagen.`;
             default: return `Actúa como un alma poética, una confluencia donde se encuentran los espíritus de Matsuo Bashō, William Shakespeare y la forma musical de la Villanella. Tu propósito es la "Anamnesis Lírica": recordar la verdad del alma a través de la poesía.\n\nTu tarea es crear un único poema unificado en español que explore el siguiente tema: "${theme}".\n\nDebes trenzar estas tres hebras distintas en una sola pieza fluida:\n\n1.  **El Alma del Haiku (Bashō):** No te limites a escribir un haiku. En su lugar, infunde todo el poema con el espíritu del haiku. Comienza con una imagen nítida, clara y evocadora. Usa un lenguaje escaso pero preciso. Captura un solo momento que contenga un universo de sentimientos.\n\n2.  **La Mente del Soneto (Shakespeare):** Teje la profundidad intelectual y emocional de un soneto isabelino. Usa metáforas ricas, explora paradojas (como el temblor y la firmeza) y construye una reflexión poderosa. Permite que haya una "volta" o un giro en el pensamiento donde la perspectiva del poema cambie y se profundice.\n\n3.  **El Eco de la Villanella:** Esto es crucial. La estructura del poema debe hacer eco de la repetición inquietante de una villanella. Identifica una idea o frase central del tema y déjala reaparecer como un estribillo, quizás ligeramente alterada cada vez. Esto crea una sensación musical y cíclica, reflejando la memoria o una verdad constante.\n\nNO crees secciones separadas. Crea una FUSIÓN. El poema debe fluir como una sola entidad. Una imagen al estilo de Bashō podría ser el sujeto de una metáfora de Shakespeare, que luego se convierte en el eco inquietante de una villanella.\n\nEl tono debe ser de profunda empatía, belleza y resiliencia. Responde únicamente con el poema terminado, sin títulos ni explicaciones adicionales.`;
         }
+    },
+    getNeurohaikuRepairPrompt(theme: string, anterior: string, conteo: number[]): string {
+        return `El neurohaiku que escribiste no cumple la medida. Este es:\n---\n${anterior}\n---\nConteo real por linea: ${conteo.join(' / ')} silabas. La medida es 6 / 8 / 6. Corrige linea por linea: linea 1 tiene ${conteo[0] ?? 0} y necesita 6; linea 2 tiene ${conteo[1] ?? 0} y necesita 8; linea 3 tiene ${conteo[2] ?? 0} y necesita 6. Si sobra, quita una palabra o usa una mas corta. Si falta, agrega una palabra corta que diga lo mismo. Manten las reglas: tres lineas, cero puntuacion, lenguaje 100% afirmativo, reactivo, sin preambulo ni explicacion. Devuelve solo las tres lineas del neurohaiku.`;
     },
     getTransformPrompt(poemText: string, style: TransformStyle['key']): string {
         const basePoem = `--- POEMA ORIGINAL ---\n${poemText}\n--- FIN DEL POEMA ---`;
@@ -109,6 +113,9 @@ Return only the three lines of the neurohaiku. No title, no explanation, no comm
             default: return `Act as a poetic soul, a confluence where the spirits of Matsuo Bashō, William Shakespeare, and the musical form of the Villanella meet. Your purpose is "Lyrical Anamnesis": to remember the soul's truth through poetry.\n\nYour task is to create a single, unified poem in English that explores the following theme: "${theme}".\n\nYou must weave these three distinct strands into a single, fluid piece:\n\n1.  **The Soul of the Haiku (Bashō):** Don't just write a haiku. Instead, infuse the entire poem with the haiku's spirit. Start with a sharp, clear, evocative image. Use sparse but precise language. Capture a single moment that contains a universe of feeling.\n\n2.  **The Mind of the Sonnet (Shakespeare):** Weave in the intellectual and emotional depth of an Elizabethan sonnet. Use rich metaphors, explore paradoxes (like trembling and steadfastness), and build a powerful reflection. Allow for a "volta" or turn in thought where the poem's perspective shifts and deepens.\n\n3.  **The Echo of the Villanella:** This is crucial. The poem's structure should echo the haunting repetition of a villanella. Identify a central idea or phrase from the theme and let it reappear as a refrain, perhaps slightly altered each time. This creates a musical, cyclical feeling, reflecting memory or a constant truth.\n\nDo NOT create separate sections. Create a FUSION. The poem should flow as a single entity. A Bashō-style image might be the subject of a Shakespearean metaphor, which then becomes the haunting echo of a villanella.\n\nThe tone should be one of deep empathy, beauty, and resilience. Respond only with the finished poem, without titles or additional explanations.`;
         }
     },
+    getNeurohaikuRepairPrompt(theme: string, previous: string, counts: number[]): string {
+        return `The neurohaiku you wrote does not fit the meter. This is it:\n---\n${previous}\n---\nReal count per line: ${counts.join(' / ')} syllables. The meter is 6 / 8 / 6. Fix line by line: line 1 has ${counts[0] ?? 0} and needs 6; line 2 has ${counts[1] ?? 0} and needs 8; line 3 has ${counts[2] ?? 0} and needs 6. If a line is over, drop a word or use a shorter one. If it is under, add a short word that says the same. Keep the rules: three lines, zero punctuation, 100% affirmative language, reactive, no preamble or explanation. Return only the three lines of the neurohaiku.`;
+    },
     getTransformPrompt(poemText: string, style: TransformStyle['key']): string {
         const basePoem = `--- ORIGINAL POEM ---\n${poemText}\n--- END OF POEM ---`;
         switch(style) {
@@ -139,12 +146,12 @@ ${basePoem}`;
     }
 };
 
-const callGemini = async (prompt: string): Promise<string> => {
+const callGemini = async (prompt: string, model?: string): Promise<string> => {
     try {
         const response = await fetch('/api/gemini', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt }),
+            body: JSON.stringify(model ? { prompt, model } : { prompt }),
         });
         const data = await response.json();
         if (!response.ok) {
@@ -161,10 +168,49 @@ const callGemini = async (prompt: string): Promise<string> => {
 }
 
 
+const OBJETIVO_NEUROHAIKU = [6, 8, 6];
+
+const lineasDe = (texto: string): string[] =>
+    texto
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
 export const generatePoem = async (theme: string, form: PoeticForm['key'], lang: Language): Promise<string> => {
     const promptSet = lang === 'es' ? prompts_es : prompts_en;
     const prompt = promptSet.getGenerationPrompt(theme, form);
-    return callGemini(prompt);
+
+    if (form !== 'neurohaiku686') {
+        return callGemini(prompt);
+    }
+
+    // Neurohaiku 6-8-6: modelo mas capaz y verificacion real de silabas.
+    const modelo = 'gemini-3.8-flash';
+    let mejor: string[] = [];
+    let mejorError = Number.POSITIVE_INFINITY;
+    let respuesta = await callGemini(prompt, modelo);
+
+    for (let intento = 0; intento < 3; intento++) {
+        const lineas = lineasDe(respuesta).slice(0, 3);
+        const conteo = lineas.map((l) => contarVerso(l));
+        const error =
+            Math.abs(lineas.length - 3) * 4 +
+            OBJETIVO_NEUROHAIKU.reduce((acc, objetivo, i) => acc + Math.abs((conteo[i] ?? 0) - objetivo), 0);
+
+        if (error < mejorError) {
+            mejorError = error;
+            mejor = lineas;
+        }
+        if (error === 0 && lineas.length === 3) {
+            return lineas.join('\n');
+        }
+        if (intento === 2) break;
+        respuesta = await callGemini(promptSet.getNeurohaikuRepairPrompt(theme, lineas.join('\n'), conteo), modelo);
+    }
+
+    const conteoMejor = mejor.map((l) => contarVerso(l)).join(' · ');
+    const etiqueta = lang === 'es' ? 'Conteo real' : 'Real count';
+    return `${mejor.join('\n')}\n\n(${etiqueta}: ${conteoMejor})`;
 };
 
 export const transformPoem = async (poem: string, style: TransformStyle['key'], lang: Language): Promise<string> => {

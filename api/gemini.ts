@@ -13,6 +13,9 @@ export default async function handler(req: any, res: any) {
       res.status(500).json({ error: 'GEMINI_API_KEY no configurada en el servidor' });
       return;
     }
+    const ALLOWED_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash'];
+    const requestedModel = req.body && req.body.model;
+    const model = ALLOWED_MODELS.includes(requestedModel) ? requestedModel : 'gemini-3.5-flash-lite';
     const prompt = req.body && req.body.prompt;
     if (typeof prompt !== 'string' || !prompt.trim()) {
       res.status(400).json({ error: 'Falta el prompt' });
@@ -23,7 +26,7 @@ export default async function handler(req: any, res: any) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const response = await ai.models.generateContent({
-          model: 'gemini-3.5-flash-lite',
+          model,
           contents: prompt,
         });
         const text = (response.text || '').trim();
