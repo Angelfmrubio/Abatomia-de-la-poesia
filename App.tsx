@@ -4,11 +4,12 @@ import PoemInput from './components/PoemInput';
 import PoemTransformer from './components/PoemTransformer';
 import PoemDisplay from './components/PoemDisplay';
 import Footer from './components/Footer';
+import SieteNeurohaikus from './components/SieteNeurohaikus';
 import { generatePoem, transformPoem } from './services/geminiService';
 import { I18nProvider, useI18n, Language } from './i18n';
 import { PoeticForm, TransformStyle, transformStyles } from './config';
 
-type Tab = 'generate' | 'transform';
+type Tab = 'generate' | 'transform' | 'siete';
 
 const AppContent: React.FC = () => {
   const { lang } = useI18n();
@@ -110,10 +111,13 @@ Toda Configuración Posible Resuena porque Yo Soy la Presencia que Sostiene su P
             <nav className="-mb-px flex space-x-4" aria-label="Tabs">
                <TabButton tabName="generate" currentTab={activeTab} onClick={setActiveTab}>{t('tab_generate')}</TabButton>
                <TabButton tabName="transform" currentTab={activeTab} onClick={setActiveTab}>{t('tab_transform')}</TabButton>
+               <TabButton tabName="siete" currentTab={activeTab} onClick={setActiveTab}>{t('tab_siete')}</TabButton>
             </nav>
           </div>
           <div className="mt-2 bg-white dark:bg-gray-800 shadow-2xl rounded-b-2xl rounded-tr-2xl p-6 md:p-10 border border-t-0 border-gray-200 dark:border-gray-700">
-            {activeTab === 'generate' ? (
+            {activeTab === 'siete' ? (
+              <SieteNeurohaikus />
+            ) : activeTab === 'generate' ? (
               <PoemInput
                 theme={theme}
                 setTheme={setTheme}

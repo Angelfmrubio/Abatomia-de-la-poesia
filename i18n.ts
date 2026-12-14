@@ -15,6 +15,7 @@ const translations: Record<Language, Record<string, string>> = {
     header_subtitle: "Descubre que no es suficiente creer: hay que autocrearse desde adentro para poder forjar el entorno.",
     // Tabs
     tab_generate: "Generar Poesía",
+    tab_siete: "Los siete neurohaikus",
     tab_transform: "Cirujano del Lenguaje",
     // Poem Input
     input_label: "Escribe un tema, una idea o una cita...",
@@ -68,6 +69,7 @@ const translations: Record<Language, Record<string, string>> = {
     header_subtitle: "Discover it's not enough to believe: one must self-create from within to forge the world around us.",
     // Tabs
     tab_generate: "Generate Poetry",
+    tab_siete: "The seven neurohaikus",
     tab_transform: "Language Surgeon",
     // Poem Input
     input_label: "Write a theme, an idea, or a quote...",
