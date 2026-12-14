@@ -137,11 +137,13 @@ Toda Configuración Posible Resuena porque Yo Soy la Presencia que Sostiene su P
               />
             )}
             
-            <PoemDisplay
-              poem={outputPoem}
-              isLoading={isLoading}
-              error={error}
-            />
+            {activeTab !== 'siete' && (
+              <PoemDisplay
+                poem={outputPoem}
+                isLoading={isLoading}
+                error={error}
+              />
+            )}
           </div>
         </div>
         <Footer />
