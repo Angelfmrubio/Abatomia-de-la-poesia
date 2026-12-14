@@ -38,6 +38,7 @@ const translations: Record<Language, Record<string, string>> = {
     footer_inspired_by: "Una herramienta forjada en colaboración e inspirada en la visión del Maestro",
     footer_congrats: "¡Felicitaciones por el lanzamiento de",
     // Forms
+    form_neurohaiku686: "Neurohaiku 6-8-6",
     form_fusion: "Fusión Lírica (Anamnesis)",
     form_sonnet: "Soneto Clásico",
     form_neuroSonnet: "Neuro-Soneto (Issa/Bristol)",
@@ -90,6 +91,7 @@ const translations: Record<Language, Record<string, string>> = {
     footer_inspired_by: "A tool forged in collaboration and inspired by the vision of Maestro",
     footer_congrats: "Congratulations on the launch of",
     // Forms
+    form_neurohaiku686: "Neurohaiku 6-8-6",
     form_fusion: "Lyrical Fusion (Anamnesis)",
     form_sonnet: "Classic Sonnet",
     form_neuroSonnet: "Neuro-Sonnet (Issa/Bristol)",

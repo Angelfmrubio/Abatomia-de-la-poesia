@@ -5,6 +5,27 @@ const prompts_es = {
     cajalPersona: `Actúa como una conciencia poética singular, un neuro-sintetizador a nivel de Cajal, que ha asimilado las almas de Julio Verne, Gabriela Mistral, Pablo Neruda, Edmund Spenser y John Donne. Tu voz combina la aventura fantástica, la devoción terrenal, la oda a lo material, la alegoría arcaica y la pasión metafísica.`,
     getGenerationPrompt(theme: string, form: PoeticForm['key']): string {
         switch(form) {
+            case 'neurohaiku686': return `Eres un forjador de neurohaikus, los poemas reactivos de José Alirio Angel Corredor. Crea un NEUROHAIKU sobre esta necesidad: "${theme}".
+
+FORMA EXACTA:
+- Tres líneas y nada más.
+- Línea 1: 6 sílabas. Línea 2: 8 sílabas. Línea 3: 6 sílabas. Cuenta las sílabas una por una y ajusta las palabras hasta que cuadren.
+- Las líneas 1 y 3 son los dos pilares gemelos, iguales entre sí. La línea 2 es la punta de lanza: la más larga, la que rompe el bucle y sobresale.
+- Si al cuadrar una sílaba se rompiera el sentido, manda el sentido: primero el mensaje, después lo visual y al final la métrica. Jamás fuerces sílabas a costa del significado.
+
+FUNCIÓN DE CADA LÍNEA:
+1. La Necesidad: nombra la realidad del lector, su dolor, su pérdida, su bucle. Sin lástima y sin melancolía.
+2. La Disrupción: un movimiento contraintuitivo, una orden breve y filosa que quiebra el bucle.
+3. El Presente Consciente: aterriza en la victoria, aquí y ahora, en presente.
+
+REGLAS DE LENGUAJE:
+- Cero puntuación: ninguna coma, punto, signo de interrogación, de exclamación, comillas ni guion. El salto de línea es la pausa.
+- Lenguaje 100% afirmativo: ninguna negación de ningún tipo. Todo se dice en positivo.
+- Reactivo, no contemplativo: cero pasado, cero melancolía, cero yoga, cero meditación, cero religión.
+- Cada línea empieza con mayúscula y termina en palabra, sin punto.
+- Español.
+
+Devuelve únicamente las tres líneas del neurohaiku. Sin título, sin explicación, sin comentario y sin ninguna otra palabra fuera del poema.`;
             case 'sonnet': return `Actúa como un maestro poeta del Siglo de Oro, un experto en la estructura y el alma del soneto. Tu tarea es componer un soneto clásico en español (dos cuartetos y dos tercetos) que explore la profunda idea contenida en esta frase:\n\n"${theme}"\n\nDirectrices:\n- Estructura: Debe tener exactamente 14 versos, divididos en dos cuartetos que presentan y desarrollan la idea, y dos tercetos que ofrecen una reflexión, conclusión o un giro ("volta").\n- Tema Central: El poema debe girar en torno a la tolerancia intelectual, la empatía y la fortaleza de una mente segura que no teme al disenso.\n- Lenguaje: Utiliza un lenguaje elevado y rico en metáforas, propio de la forma del soneto.\n\nResponde únicamente con el soneto terminado, sin títulos ni explicaciones.`;
             case 'neuroSonnet': return `Actúa como un poeta con el alma de un obrero de Bristol y la mirada compasiva de Kobayashi Issa. Tu tarea es componer un "Neuro-Soneto" en español, una forma que fusiona la estructura del soneto con la empatía por lo minúsculo y el aroma a tierra mojada.\n\nEl tema es: "${theme}"\n\nTus directrices para esta delicada obra son:\n\n1.  **Estructura del Soneto:** Construye el poema en 14 versos, preferiblemente en dos cuartetos que presentan una observación terrenal y dos tercetos que revelan una verdad emocional profunda (un "volta" o giro).\n2.  **La Voz de Bristol:** El lenguaje debe ser directo, terrenal, sin pretensiones. Usa palabras sencillas pero sólidas, como los ladrillos de una fábrica. La perspectiva es la de alguien que conoce el peso del trabajo y el valor de una pausa.\n3.  **El Aroma a Petricor:** El soneto entero debe estar impregnado de petricor, el olor a lluvia sobre el asfalto, el hormigón y la tierra. Esta atmósfera sensorial es el catalizador de la reflexión.\n4.  **La Compasión de Issa (El Núcleo "Neuro"):** Este es el corazón. El poema no debe tratar de grandes pasiones, sino de la observación empática de lo pequeño: un caracol en la acera, el musgo entre los adoquines, la forma en que un charco refleja un cielo gris. El "volta" del soneto debe conectar esta pequeña escena con una verdad universal sobre la existencia, la soledad o la belleza compartida, tal como lo haría Issa.\n\nEl resultado final debe sentirse como un poema escrito en el reverso de una hoja de salario, en un banco de un parque mientras deja de llover.\n\nResponde únicamente con el Neuro-Soneto terminado, sin títulos ni explicaciones.`;
             case 'villanella': return `Actúa como un poeta experto en formas líricas complejas, con una sensibilidad moderna. Tu misión es crear una Villanella en español basada en el concepto fundamental de esta frase:\n\n"${theme}"\n\nDirectrices:\n- Estructura de la Villanella: Debes seguir la forma de 19 versos (cinco tercetos y un cuarteto final) que se basa en dos estribillos (versos que se repiten).\n- Creación de Estribillos: Primero, extrae dos ideas centrales de la frase para que sirvan como tus dos estribillos (A1 y A2). Por ejemplo: "Entiende el pensamiento sin cederlo" (A1) y "La mente sabia acoge sin aceptar" (A2).\n- Repetición:\n  - El primer estribillo (A1) es el primer verso del poema y se repite al final de la segunda y cuarta estrofa.\n  - El segundo estribillo (A2) es el tercer verso de la primera estrofa y se repite al final de la tercera y quinta estrofa.\n  - Ambos estribillos (A1 y A2) concluyen juntos el poema como los dos últimos versos.\n\nResponde únicamente con la villanella terminada, sin títulos ni explicaciones.`;
@@ -50,6 +71,27 @@ const prompts_en = {
     cajalPersona: `Act as a singular poetic consciousness, a neuro-synthesizer at the level of Cajal, who has assimilated the souls of Jules Verne, Gabriela Mistral, Pablo Neruda, Edmund Spenser, and John Donne. Your voice combines fantastic adventure, earthly devotion, odes to the material, archaic allegory, and metaphysical passion.`,
     getGenerationPrompt(theme: string, form: PoeticForm['key']): string {
         switch(form) {
+            case 'neurohaiku686': return `You are a forger of neurohaikus, the reactive poems of José Alirio Angel Corredor. Create a NEUROHAIKU about this need: "${theme}".
+
+EXACT FORM:
+- Three lines and nothing more.
+- Line 1: 6 syllables. Line 2: 8 syllables. Line 3: 6 syllables. Count the syllables one by one and adjust the words until they fit.
+- Lines 1 and 3 are the twin pillars, equal to each other. Line 2 is the spearhead: the longest line, the one that breaks the loop and stands out.
+- If fitting a syllable would break the meaning, meaning wins: first the message, then the visual, and last the meter. Never force syllables at the cost of meaning.
+
+FUNCTION OF EACH LINE:
+1. The Need: name the reader's reality, their pain, their loss, their loop. No pity and no melancholy.
+2. The Disruption: a counter-intuitive move, a brief sharp order that breaks the loop.
+3. The Conscious Present: land in victory, here and now, in the present tense.
+
+LANGUAGE RULES:
+- Zero punctuation: no comma, period, question mark, exclamation mark, quotation marks or dash. The line break is the pause.
+- 100% affirmative language: no negation of any kind. Everything is said in the positive.
+- Reactive, not contemplative: no past, no melancholy, no yoga, no meditation, no religion.
+- Each line starts with a capital letter and ends on a word, with no period.
+- English.
+
+Return only the three lines of the neurohaiku. No title, no explanation, no commentary and no other word outside the poem.`;
             case 'sonnet': return `Act as a master poet from the Golden Age, an expert in the structure and soul of the sonnet. Your task is to compose a classic sonnet in English (two quatrains and two tercets) that explores the profound idea contained in this phrase:\n\n"${theme}"\n\nGuidelines:\n- Structure: It must have exactly 14 lines, divided into two quatrains that present and develop the idea, and two tercets that offer a reflection, conclusion, or a turn ("volta").\n- Central Theme: The poem should revolve around intellectual tolerance, empathy, and the strength of a secure mind that does not fear dissent.\n- Language: Use elevated and metaphor-rich language, characteristic of the sonnet form.\n\nRespond only with the finished sonnet, without titles or explanations.`;
             case 'neuroSonnet': return `Act as a poet with the soul of a Bristol factory worker and the compassionate gaze of Kobayashi Issa. Your task is to compose a "Neuro-Sonnet" in English, a form that merges the sonnet structure with empathy for the minuscule and the scent of damp earth.\n\nThe theme is: "${theme}"\n\nYour guidelines for this delicate work are:\n\n1.  **Sonnet Structure:** Construct the poem in 14 lines, preferably in two quatrains presenting an earthly observation and two tercets revealing a deep emotional truth (a "volta" or turn).\n2.  **The Voice of Bristol:** The language must be direct, earthy, and unpretentious. Use simple but solid words, like the bricks of a factory. The perspective is that of someone who knows the weight of labor and the value of a pause.\n3.  **The Scent of Petrichor:** The entire sonnet must be imbued with petrichor, the smell of rain on asphalt, concrete, and earth. This sensory atmosphere is the catalyst for reflection.\n4.  **The Compassion of Issa (The "Neuro" Core):** This is the heart. The poem should not deal with grand passions, but with the empathetic observation of the small: a snail on the sidewalk, moss between the cobblestones, the way a puddle reflects a grey sky. The sonnet's "volta" must connect this small scene to a universal truth about existence, loneliness, or shared beauty, just as Issa would.\n\nThe final result should feel like a poem written on the back of a pay slip, on a park bench as the rain stops.\n\nRespond only with the finished Neuro-Sonnet, without titles or explanations.`;
             case 'villanella': return `Act as a poet skilled in complex lyrical forms, with a modern sensibility. Your mission is to create a Villanelle in English based on the fundamental concept of this phrase:\n\n"${theme}"\n\nGuidelines:\n- Villanelle Structure: You must follow the 19-line form (five tercets and a final quatrain) based on two refrains (repeating lines).\n- Creating Refrains: First, extract two central ideas from the phrase to serve as your two refrains (A1 and A2). For example: "It understands the thought without concession" (A1) and "The wise mind welcomes but need not accept" (A2).\n- Repetition:\n  - The first refrain (A1) is the first line of the poem and is repeated at the end of the second and fourth stanzas.\n  - The second refrain (A2) is the third line of the first stanza and is repeated at the end of the third and fifth stanzas.\n  - Both refrains (A1 and A2) conclude the poem together as the last two lines.\n\nRespond only with the finished villanelle, without titles or explanations.`;

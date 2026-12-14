@@ -1,5 +1,5 @@
 export type PoeticForm = {
-    key: 'fusion' | 'sonnet' | 'villanella' | 'haiku' | 'muki' | 'senryu' | 'haiga' | 'neuroVillanella' | 'neuroSonnet';
+    key: 'fusion' | 'neurohaiku686' | 'sonnet' | 'villanella' | 'haiku' | 'muki' | 'senryu' | 'haiga' | 'neuroVillanella' | 'neuroSonnet';
     labelKey: string;
 }
 
@@ -9,6 +9,7 @@ export type TransformStyle = {
 };
 
 export const poeticForms: PoeticForm[] = [
+    { key: 'neurohaiku686', labelKey: 'form_neurohaiku686' },
     { key: 'fusion', labelKey: 'form_fusion' },
     { key: 'sonnet', labelKey: 'form_sonnet' },
     { key: 'neuroSonnet', labelKey: 'form_neuroSonnet' },
