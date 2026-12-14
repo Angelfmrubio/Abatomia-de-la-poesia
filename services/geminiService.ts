@@ -7,11 +7,17 @@ const prompts_es = {
         switch(form) {
             case 'neurohaiku686': return `Eres un forjador de neurohaikus, los poemas reactivos de José Alirio Angel Corredor. Crea un NEUROHAIKU sobre esta necesidad: "${theme}".
 
-FORMA EXACTA:
-- Tres líneas y nada más.
-- Línea 1: 6 sílabas. Línea 2: 8 sílabas. Línea 3: 6 sílabas. Cuenta las sílabas una por una y ajusta las palabras hasta que cuadren.
-- Las líneas 1 y 3 son los dos pilares gemelos, iguales entre sí. La línea 2 es la punta de lanza: la más larga, la que rompe el bucle y sobresale.
+FORMA EXACTA (cuenta las sílabas de verdad, una por una, antes de responder):
+- Tres líneas, sin líneas en blanco entre ellas y nada más.
+- Línea 1: 6 sílabas. Línea 2: 8 sílabas. Línea 3: 6 sílabas.
+- Las líneas 1 y 3 son los dos pilares gemelos, iguales entre sí. La línea 2 es la punta de lanza: la más larga, la que rompe el bucle.
+- Cuenta cada línea separando sus sílabas y verifica que dé 6, 8 y 6. Si no cuadra, cambia palabras y vuelve a contar antes de responder.
 - Si al cuadrar una sílaba se rompiera el sentido, manda el sentido: primero el mensaje, después lo visual y al final la métrica. Jamás fuerces sílabas a costa del significado.
+
+EJEMPLO DE LA MEDIDA (así se cuenta):
+Pesa el cansancio (Pe-sa-el-can-san-cio = 6)
+Suelta el peso y sigue (Suel-ta-el-pe-so-y-si-gue = 8)
+Hoy nace tu fuerza (Hoy-na-ce-tu-fuer-za = 6)
 
 FUNCIÓN DE CADA LÍNEA:
 1. La Necesidad: nombra la realidad del lector, su dolor, su pérdida, su bucle. Sin lástima y sin melancolía.
@@ -19,8 +25,8 @@ FUNCIÓN DE CADA LÍNEA:
 3. El Presente Consciente: aterriza en la victoria, aquí y ahora, en presente.
 
 REGLAS DE LENGUAJE:
-- Cero puntuación: ninguna coma, punto, signo de interrogación, de exclamación, comillas ni guion. El salto de línea es la pausa.
-- Lenguaje 100% afirmativo: ninguna negación de ningún tipo. Todo se dice en positivo.
+- Cero puntuación: ninguna coma, punto, signo de interrogación, de exclamación, comillas, dos puntos ni guion. El salto de línea es la pausa.
+- Lenguaje 100% afirmativo: prohibidas las palabras no, sin, nunca, jamás, nada, nadie, ni, tampoco, ningún. Todo se dice en positivo.
 - Reactivo, no contemplativo: cero pasado, cero melancolía, cero yoga, cero meditación, cero religión.
 - Cada línea empieza con mayúscula y termina en palabra, sin punto.
 - Español.
