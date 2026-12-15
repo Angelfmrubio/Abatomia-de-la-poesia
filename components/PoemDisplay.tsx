@@ -13,21 +13,33 @@ const PoemDisplay: React.FC<PoemDisplayProps> = ({ poem, isLoading, error }) => 
   const [copiado, setCopiado] = useState(false);
 
   const copiar = async () => {
+    let ok = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(poem);
-      } else {
+        ok = true;
+      }
+    } catch (e) {
+      ok = false;
+    }
+    if (!ok) {
+      try {
         const area = document.createElement('textarea');
         area.value = poem;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
         document.body.appendChild(area);
+        area.focus();
         area.select();
-        document.execCommand('copy');
+        ok = document.execCommand('copy');
         document.body.removeChild(area);
+      } catch (e) {
+        ok = false;
       }
-      setCopiado(true);
+    }
+    setCopiado(ok);
+    if (ok) {
       window.setTimeout(() => setCopiado(false), 2500);
-    } catch (e) {
-      setCopiado(false);
     }
   };
 
