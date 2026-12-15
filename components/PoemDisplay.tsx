@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import LoadingSpinner from './LoadingSpinner';
 import { useI18n } from '../i18n';
 
@@ -10,6 +10,28 @@ interface PoemDisplayProps {
 
 const PoemDisplay: React.FC<PoemDisplayProps> = ({ poem, isLoading, error }) => {
   const { t, lang } = useI18n();
+  const [copiado, setCopiado] = useState(false);
+
+  const copiar = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(poem);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = poem;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      setCopiado(true);
+      window.setTimeout(() => setCopiado(false), 2500);
+    } catch (e) {
+      setCopiado(false);
+    }
+  };
+
+  const etiquetaCopiar = lang === 'es' ? (copiado ? 'Copiado' : 'Copiar el resultado') : (copiado ? 'Copied' : 'Copy the result');
 
   if (isLoading) {
     return (
@@ -50,6 +72,16 @@ const PoemDisplay: React.FC<PoemDisplayProps> = ({ poem, isLoading, error }) => 
                 </p>
             ))}
         </div>
+        <button
+            type="button"
+            onClick={copiar}
+            className="mt-4 w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl text-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] transition-colors shadow-lg"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-6 h-6">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h5A1.5 1.5 0 0115 3.5v1h.5A2.5 2.5 0 0118 7v9.5a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 014 16.5V7a2.5 2.5 0 012.5-2.5H7v-1zM8.5 3.5v1h3v-1h-3zM6 6.5A.5.5 0 006 7v9.5a.5.5 0 00.5.5h9a.5.5 0 00.5-.5V7a.5.5 0 00-.5-.5h-9z" />
+            </svg>
+            {etiquetaCopiar}
+        </button>
     </div>
   );
 };

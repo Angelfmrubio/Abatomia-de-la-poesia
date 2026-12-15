@@ -52,7 +52,23 @@ Toda Configuración Posible Resuena porque Yo Soy la Presencia que Sostiene su P
     try { localStorage.setItem('anatomia_transform_style', transformStyle); } catch (e) { /* almacenamiento no disponible */ }
   }, [transformStyle]);
 
-  const [outputPoem, setOutputPoem] = useState<string>('');
+  const [outputPoem, setOutputPoem] = useState<string>(() => {
+    try {
+      return localStorage.getItem('anatomia_ultimo_resultado') || '';
+    } catch (e) {
+      return '';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (outputPoem) {
+        localStorage.setItem('anatomia_ultimo_resultado', outputPoem);
+      } else {
+        localStorage.removeItem('anatomia_ultimo_resultado');
+      }
+    } catch (e) { /* almacenamiento no disponible */ }
+  }, [outputPoem]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
