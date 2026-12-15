@@ -11,6 +11,7 @@ interface PoemDisplayProps {
 const PoemDisplay: React.FC<PoemDisplayProps> = ({ poem, isLoading, error }) => {
   const { t, lang } = useI18n();
   const [copiado, setCopiado] = useState(false);
+  const [falloCopia, setFalloCopia] = useState(false);
 
   const copiar = async () => {
     let ok = false;
@@ -38,6 +39,7 @@ const PoemDisplay: React.FC<PoemDisplayProps> = ({ poem, isLoading, error }) => 
       }
     }
     setCopiado(ok);
+    setFalloCopia(!ok);
     if (ok) {
       window.setTimeout(() => setCopiado(false), 2500);
     }
@@ -94,6 +96,13 @@ const PoemDisplay: React.FC<PoemDisplayProps> = ({ poem, isLoading, error }) => 
             </svg>
             {etiquetaCopiar}
         </button>
+        {falloCopia && (
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 text-center">
+                {lang === 'es'
+                    ? 'El teléfono no dejó copiar solo. Mantenga pulsado el texto de arriba y elija Copiar.'
+                    : 'The phone did not allow the automatic copy. Press and hold the text above and choose Copy.'}
+            </p>
+        )}
     </div>
   );
 };
